@@ -8,21 +8,28 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #595959;
-      padding: 10px;
+      padding: 8px;
       overflow: hidden;
     }
     .layout {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      height: calc(100vh - 20px);
-      max-width: 1600px;
+      height: calc(100vh - 16px);
+      max-width: 100%;
       margin: 0 auto;
+      overflow: hidden;
     }
 
     /* ===== LOGIN OVERLAY ===== */
@@ -128,21 +135,23 @@
       border: 1px solid #c3e6cb; display: block;
     }
 
-    /* ===== SIDEBAR ===== */
+    /* ===== SIDEBAR (NO SCROLL: wrap ke baris berikut, tanpa overflow-x) ===== */
     .sidebar {
       flex: 0 0 auto;
       background: #000000;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 12px;
-      overflow-x: auto;
+      gap: 8px;
+      overflow: hidden;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
     .sidebar h1 {
-      font-size: 13px;
+      font-size: 12px;
       color: #25D798;
       margin: 0;
       white-space: nowrap;
@@ -150,37 +159,42 @@
     }
     .sidebar-title-right {
       color: #25D798;
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 1px;
       white-space: nowrap;
-      flex: 0 0 auto;
+      flex: 0 1 auto;
       margin-left: auto;
       text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      flex: 0 0 auto;
-      min-width: 110px;
+      gap: 2px;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 120px;
     }
     .form-group label {
       font-weight: 600;
       color: #25D798;
-      font-size: 9px;
+      font-size: 8px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
     .form-group select {
       width: 100%;
-      padding: 5px 7px;
+      padding: 4px 5px;
       border: 2px solid #25D798;
       border-radius: 5px;
-      font-size: 11px;
+      font-size: 10px;
       background: #111111;
       color: #FFFFFF;
       cursor: pointer;
+      min-width: 0;
     }
     .form-group select:focus {
       outline: none;
@@ -188,12 +202,12 @@
       box-shadow: 0 0 0 2px rgba(37,215,152,0.3);
     }
     .sidebar button {
-      padding: 7px 14px;
+      padding: 6px 10px;
       background: linear-gradient(135deg, #25D798 0%, #1a9e72 100%);
       color: #000;
       border: none;
       border-radius: 5px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
@@ -221,14 +235,18 @@
       box-shadow: 0 5px 12px rgba(255,192,0,0.45);
     }
     .status {
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 5px;
-      font-size: 9px;
+      font-size: 8px;
       text-align: center;
       display: none;
-      line-height: 1.3;
-      flex: 0 0 auto;
+      line-height: 1.2;
+      flex: 0 1 auto;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      max-width: 150px;
     }
     .status.success {
       background: #d4edda; color: #155724;
@@ -240,9 +258,9 @@
     }
     .user-badge {
       color: #25D798;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 3px 6px;
       border: 1px solid #25D798;
       border-radius: 5px;
       white-space: nowrap;
@@ -255,18 +273,19 @@
       display: grid;
       grid-template-columns: 2.2fr 0.9fr 1fr;
       grid-template-rows: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
       min-height: 0;
       background: #595959;
       border-radius: 12px;
-      padding: 10px;
+      padding: 8px;
+      overflow: hidden;
     }
     .chart-panel {
       background: #25D798;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -279,22 +298,22 @@
 
     .chart-toolbar {
       position: absolute;
-      top: 8px;
-      right: 10px;
+      top: 6px;
+      right: 8px;
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       z-index: 10;
     }
     .chart-toolbar .radio-item {
       display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 6px;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 5px;
       cursor: pointer;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
       color: #002060;
       white-space: nowrap;
@@ -310,8 +329,8 @@
       accent-color: #002060;
       cursor: pointer;
       margin: 0;
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
     }
     .chart-toolbar .radio-item.active {
       background: #ffffff;
@@ -323,20 +342,21 @@
       width: 100%;
       flex: 1 1 auto;
       min-height: 0;
+      min-width: 0;
       display: block;
     }
     #doughnutCanvas {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 52px;
-      height: 52px;
+      top: 4px;
+      right: 4px;
+      width: 44px;
+      height: 44px;
       z-index: 10;
       display: none;
     }
     .chart-empty {
       text-align: center; color: #bbb;
-      font-size: 13px; padding: 30px 0;
+      font-size: 12px; padding: 20px 0;
       display: none;
       flex: 1 1 auto;
     }
@@ -345,11 +365,11 @@
     .side-rect {
       background: #000000;
       border-radius: 16px;
-      padding: 8px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 4px;
       min-height: 0;
       overflow: hidden;
       border: 2px solid #25D798;
@@ -357,33 +377,37 @@
     .side-rect-title {
       text-align: center;
       color: #25D798;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      padding: 5px 6px;
+      padding: 4px 4px;
       flex: 0 0 auto;
       background: transparent;
       border: 2px solid #25D798;
-      border-radius: 10px;
+      border-radius: 8px;
       margin: 0 auto;
       width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .side-rect-body {
       flex: 1 1 auto;
       display: flex;
       flex-direction: row;
-      gap: 6px;
+      gap: 4px;
       min-height: 0;
       min-width: 0;
+      overflow: hidden;
     }
     .rect3 {
       background: #000000;
       border-radius: 16px;
-      padding: 8px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       overflow: hidden;
       border: 2px solid #25D798;
@@ -391,40 +415,45 @@
     .rect3-title {
       text-align: center;
       color: #25D798;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      padding: 4px 6px;
+      padding: 3px 4px;
       flex: 0 0 auto;
       background: transparent;
       border: 2px solid #25D798;
-      border-radius: 10px;
+      border-radius: 8px;
       margin: 0 auto;
       width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .rect3-body {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       min-width: 0;
+      overflow: hidden;
     }
     .rect3-chart-wrap {
       flex: 1 1 50%;
       display: flex;
       flex-direction: row;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       min-width: 0;
+      overflow: hidden;
     }
     .rect3-label-vert {
-      flex: 0 0 18px;
+      flex: 0 0 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #25D798;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 700;
       writing-mode: vertical-rl;
       transform: rotate(180deg);
@@ -438,6 +467,7 @@
       min-width: 0;
       min-height: 0;
       position: relative;
+      overflow: hidden;
     }
     .rect3-canvas-wrap canvas {
       width: 100%;
@@ -447,40 +477,43 @@
     .side-panel {
       flex: 1 1 auto;
       background: #000000;
-      border-radius: 16px;
-      padding: 4px;
+      border-radius: 12px;
+      padding: 3px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       overflow: hidden;
+      min-width: 0;
     }
     .side-panel-body {
       flex: 1 1 auto;
       display: flex;
       flex-direction: row;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       min-width: 0;
+      overflow: hidden;
     }
     .side-left-col {
-      flex: 0 0 34px;
+      flex: 0 0 28px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
+      overflow: hidden;
     }
     .side-left-box {
       flex: 1 1 0;
-      border-radius: 8px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
       text-align: center;
-      padding: 2px;
-      line-height: 1.1;
+      padding: 1px;
+      line-height: 1.05;
       overflow: hidden;
     }
     .side-left-box.top {
@@ -495,36 +528,38 @@
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       min-width: 0;
+      overflow: hidden;
     }
     .side-box {
       flex: 1 1 0;
       background: #595959;
-      border-radius: 8px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
-      gap: 3px;
-      padding: 3px 4px;
+      gap: 2px;
+      padding: 2px 3px;
       min-height: 0;
       overflow: hidden;
+      min-width: 0;
     }
     .side-cell {
-      flex: 0 0 30px;
+      flex: 0 0 24px;
       height: 100%;
       background: rgba(255,255,255,0.14);
-      border-radius: 5px;
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #FFFFFF;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 700;
       text-align: center;
       overflow: hidden;
       padding: 1px;
-      line-height: 1.1;
+      line-height: 1.05;
     }
     .side-cell.left-cell {
       background: #25D798;
@@ -538,13 +573,13 @@
       align-items: center;
       justify-content: flex-start;
       background: rgba(255,255,255,0.08);
-      border-radius: 5px;
-      padding: 2px 3px;
+      border-radius: 4px;
+      padding: 1px 2px;
       overflow: hidden;
       gap: 2px;
     }
     .side-bar {
-      height: 70%;
+      height: 65%;
       min-height: 3px;
       background: #25D798;
       border-radius: 3px;
@@ -554,7 +589,7 @@
     }
     .side-bar-label {
       color: #FFFFFF;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 700;
       margin-left: 2px;
       white-space: nowrap;
@@ -567,28 +602,31 @@
       gap: 2px;
       min-height: 0;
       overflow: hidden;
+      min-width: 0;
     }
     .readiness-box {
       flex: 1 1 auto;
       background: transparent;
       border: 2px solid #25D798;
-      border-radius: 12px;
-      padding: 4px;
+      border-radius: 10px;
+      padding: 3px;
       min-height: 0;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .readiness-grid {
       flex: 1 1 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
+      overflow: hidden;
     }
     .readiness-cell {
       background: #000000;
-      border-radius: 8px;
+      border-radius: 6px;
       display: flex;
       flex-direction: row;
       align-items: stretch;
@@ -597,6 +635,7 @@
       padding: 2px;
       min-height: 0;
       overflow: hidden;
+      min-width: 0;
     }
     .rd-cell1-left,
     .rd-cell2-left,
@@ -607,6 +646,7 @@
       flex-direction: column;
       min-width: 0;
       min-height: 0;
+      overflow: hidden;
     }
     .rd-cell1-left canvas,
     .rd-cell2-left canvas,
@@ -619,7 +659,7 @@
     }
     .readiness-caption {
       color: #FFFFFF;
-      font-size: 7px;
+      font-size: 6px;
       font-weight: 700;
       text-align: center;
       padding: 0 1px;
@@ -637,41 +677,65 @@
       gap: 2px;
       min-width: 0;
       height: 100%;
+      overflow: hidden;
     }
     .rd-stat {
       background: rgba(255,255,255,0.12);
-      border-radius: 4px;
+      border-radius: 3px;
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 8px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2px;
+      padding: 1px;
       overflow: hidden;
-      line-height: 1.15;
+      line-height: 1.05;
     }
+
+    /* ===== MEDIUM SCREEN (<=1200px): perkecil font & padding ===== */
+    @media (max-width: 1200px) {
+      .sidebar { gap: 6px; padding: 6px 10px; }
+      .sidebar h1 { font-size: 11px; }
+      .sidebar-title-right { font-size: 14px; }
+      .form-group { max-width: 100px; }
+      .form-group select { font-size: 9px; }
+      .sidebar button { font-size: 9px; padding: 5px 8px; }
+      .main-area { gap: 6px; padding: 6px; }
+      .chart-panel { padding: 6px; }
+    }
+
+    /* ===== SMALL SCREEN (<=900px): tetap no-scroll, kompres ===== */
     @media (max-width: 900px) {
-      body { overflow: auto; }
-      .layout { height: auto; }
+      body { padding: 4px; }
+      .layout { height: calc(100vh - 8px); gap: 4px; }
       .sidebar {
-        flex-direction: row;
         flex-wrap: wrap;
-        align-items: flex-end;
-        overflow-x: visible;
+        gap: 4px;
+        padding: 4px 6px;
       }
-      .sidebar h1 { width: 100%; }
-      .sidebar-title-right { margin-left: 0; width: 100%; text-align: center; font-size: 16px; }
-      .form-group { flex: 1 1 30%; }
+      .sidebar h1 { font-size: 10px; }
+      .sidebar-title-right { font-size: 12px; }
+      .form-group { max-width: 80px; }
+      .form-group label { font-size: 7px; }
+      .form-group select { font-size: 8px; padding: 2px 3px; }
+      .sidebar button { font-size: 8px; padding: 4px 6px; }
       .main-area {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        height: auto;
+        grid-template-columns: 2fr 0.9fr 1fr;
+        grid-template-rows: repeat(2, 1fr);
+        gap: 4px;
+        padding: 4px;
       }
-      .chart-panel, .side-rect, .rect3 { height: 280px; }
-      #chartCanvas, #comboCanvas, #topRightCanvas { height: 220px; flex: 0 0 auto; }
-      #doughnutCanvas { width: 44px; height: 44px; top: 4px; right: 4px; }
+      .chart-panel { padding: 4px; }
+      #doughnutCanvas { width: 36px; height: 36px; top: 2px; right: 2px; }
+      .side-rect, .rect3 { padding: 4px; }
+      .side-rect-title, .rect3-title { font-size: 8px; padding: 2px 3px; }
+      .side-left-col { flex: 0 0 22px; }
+      .side-cell { flex: 0 0 20px; font-size: 6px; }
+      .side-bar-label { font-size: 6px; }
+      .readiness-caption { font-size: 5px; }
+      .rd-stat { font-size: 7px; }
     }
   </style>
 </head>
@@ -845,7 +909,7 @@
 
   <script>
     // ===== KONFIGURASI: GANTI DENGAN URL WEB APP ANDA =====
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxb6sSUkkTYx9ehFtYHDiiH9cxuY3dDz6PyCaTQWnDyNv1TNT4R9ZL83OMwjn3hv_Q/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxxxxxx/exec';
 
     // ===== JSONP HELPER =====
     let jsonpCounter = 0;
@@ -900,16 +964,11 @@
 
     // ===== KONSTANTA WARNA =====
     const COMBO_COLORS = {
-      col1: '#25D798',
-      col2: '#713BDB',
-      col3: '#FFC000',
-      line1: '#00B050',
-      line1Marker: '#FFFFFF',
-      line1LabelText: '#FFFFFF',
-      line1LabelBox: '#00B050',
+      col1: '#25D798', col2: '#713BDB', col3: '#FFC000',
+      line1: '#00B050', line1Marker: '#FFFFFF',
+      line1LabelText: '#FFFFFF', line1LabelBox: '#00B050',
       line2: '#FF0000'
     };
-
     const BG_CHART1 = '#25D798';
     const BAR_CHART1 = '#000000';
     const LABEL_BOX_FILL = '#FFFFFF';
@@ -919,19 +978,15 @@
     const AXIS_TEXT_COLOR_CHART1 = '#000000';
     const GRID_COLOR_CHART1 = '#1a9e72';
     const AXIS_COLOR_CHART1 = '#0a5c3f';
-
     const LINE_CHART1_COLOR = '#000000';
     const LINE_MARKER_FILL = '#FFFFFF';
     const LINE_MARKER_STROKE = '#002060';
-
     const BG_CHART2 = '#000000';
     const GRID_COLOR_DARK = '#333333';
     const AXIS_COLOR_DARK = '#888888';
     const LABEL_COLOR_WHITE = '#FFFFFF';
-
     const DOUGHNUT_COLOR = '#25D798';
     const DOUGHNUT_LABEL_COLOR = '#FFFFFF';
-
     const TR_BG = '#000000';
     const TR_BAR = '#25D798';
     const TR_TITLE = '#25D798';
@@ -939,7 +994,6 @@
     const TR_XLABEL = '#25D798';
     const TR_GRID = '#333333';
     const TR_AXIS = '#25D798';
-
     const R3_BG = '#000000';
     const R3_LINE = '#25D798';
     const R3_MARKER_FILL = '#FFFFFF';
@@ -969,18 +1023,14 @@
               : null);
           }
         })
-        .catch(function() {
-          showLogin();
-        });
+        .catch(function() { showLogin(); });
     };
 
     function showLogin(msg) {
       document.getElementById('loginOverlay').classList.remove('hidden');
       const pwd = document.getElementById('loginPassword');
       if (pwd) pwd.value = '';
-      if (msg) {
-        showLoginStatus('⚠️ ' + msg, 'error');
-      }
+      if (msg) showLoginStatus('⚠️ ' + msg, 'error');
     }
 
     function showLoginStatus(msg, type) {
@@ -992,12 +1042,10 @@
     function doLogin() {
       const username = document.getElementById('loginUsername').value.trim();
       const password = document.getElementById('loginPassword').value;
-
       if (!username || !password) {
         showLoginStatus('⚠️ Username dan password wajib diisi', 'error');
         return;
       }
-
       const btn = document.getElementById('loginBtn');
       btn.disabled = true;
       btn.textContent = 'MEMPROSES...';
@@ -1040,24 +1088,19 @@
     function doLogout() {
       if (sessionTimer) { clearInterval(sessionTimer); sessionTimer = null; }
       sessionExpiryAt = 0;
-      apiCall('logout', { token: authToken })
-        .catch(function() {})
-        .then(function() {
-          authToken = '';
-          localStorage.removeItem('kra01_token');
-          document.getElementById('loginUsername').value = '';
-          document.getElementById('loginPassword').value = '';
-          document.getElementById('loginStatus').className = 'login-status';
-          document.getElementById('loginBtn').disabled = false;
-          document.getElementById('loginBtn').textContent = 'LOGIN';
-          document.getElementById('userBadge').textContent = '👤 -';
-          lastChartData = null;
-          lastComboData = null;
-          lastReadinessData = null;
-          lastTopRightData = null;
-          lastBottomRightData = null;
-          showLogin();
-        });
+      apiCall('logout', { token: authToken }).catch(function() {}).then(function() {
+        authToken = '';
+        localStorage.removeItem('kra01_token');
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('loginStatus').className = 'login-status';
+        document.getElementById('loginBtn').disabled = false;
+        document.getElementById('loginBtn').textContent = 'LOGIN';
+        document.getElementById('userBadge').textContent = '👤 -';
+        lastChartData = null; lastComboData = null; lastReadinessData = null;
+        lastTopRightData = null; lastBottomRightData = null;
+        showLogin();
+      });
     }
 
     function startSessionWatcher() {
@@ -1105,7 +1148,6 @@
           if (handleAuthError(err)) return;
           showStatus('Gagal memuat dropdown: ' + err.message, 'error');
         });
-
       apiCall('getChartData', { token: authToken })
         .then(function(data) { lastChartData = data; renderChart(data); })
         .catch(function(err) {
@@ -1116,7 +1158,6 @@
           emptyEl.style.display = 'block';
           emptyEl.textContent = 'Gagal memuat grafik: ' + err.message;
         });
-
       apiCall('getComboChartData', { token: authToken })
         .then(function(data) { lastComboData = data; renderComboChart(data); })
         .catch(function(err) {
@@ -1127,22 +1168,19 @@
           emptyEl.style.display = 'block';
           emptyEl.textContent = 'Gagal memuat combo chart: ' + err.message;
         });
-
       apiCall('getSidePanelData', { token: authToken })
         .then(renderSidePanel)
         .catch(function(err) {
           if (handleAuthError(err)) return;
           const el = document.getElementById('sidePanel');
-          if (el) el.innerHTML = '<div style="color:#fff;font-size:10px;text-align:center;">Gagal: ' + err.message + '</div>';
+          if (el) el.innerHTML = '<div style="color:#fff;font-size:9px;text-align:center;">Gagal: ' + err.message + '</div>';
         });
-
       apiCall('getReadinessData', { token: authToken })
         .then(function(data) { lastReadinessData = data; renderReadiness(data); })
         .catch(function(err) {
           if (handleAuthError(err)) return;
           console.log('Gagal memuat readiness:', err);
         });
-
       apiCall('getTopRightChartData', { token: authToken })
         .then(function(data) { lastTopRightData = data; renderTopRightChart(data); })
         .catch(function(err) {
@@ -1153,7 +1191,6 @@
           emptyEl.style.display = 'block';
           emptyEl.textContent = 'Gagal memuat clustered column: ' + err.message;
         });
-
       apiCall('getBottomRightChartData', { token: authToken })
         .then(function(data) { lastBottomRightData = data; renderBottomRightChart(data); })
         .catch(function(err) {
@@ -1166,11 +1203,9 @@
       const tahunSel = document.getElementById('tahun');
       const monthSel = document.getElementById('month');
       const vendorSel = document.getElementById('vendor');
-
       tahunSel.innerHTML = '<option value="">-- Pilih --</option>';
       monthSel.innerHTML = '<option value="">-- Pilih --</option>';
       vendorSel.innerHTML = '<option value="">-- Pilih --</option>';
-
       (data.tahun || []).forEach(function(v) {
         const opt = document.createElement('option');
         opt.value = v; opt.textContent = v;
@@ -1192,22 +1227,14 @@
       const tahun = document.getElementById('tahun').value;
       const month = document.getElementById('month').value;
       const vendor = document.getElementById('vendor').value;
-
       if (!tahun || !month || !vendor) {
         showStatus('⚠️ Harap pilih semua dropdown terlebih dahulu', 'error');
         return;
       }
-
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
-
-      apiCall('saveSelection', {
-        token: authToken,
-        tahun: tahun,
-        month: month,
-        vendor: vendor
-      })
+      apiCall('saveSelection', { token: authToken, tahun: tahun, month: month, vendor: vendor })
         .then(function(res) {
           showStatus('✅ ' + res.message, 'success');
           btn.disabled = false;
@@ -1242,67 +1269,46 @@
       const panel = document.getElementById('sidePanel');
       if (!panel) return;
       const items = (data && data.items) || [];
-
       panel.innerHTML = '';
-
       const body = document.createElement('div');
       body.className = 'side-panel-body';
-
       const leftCol = document.createElement('div');
       leftCol.className = 'side-left-col';
-
       const topBox = document.createElement('div');
       topBox.className = 'side-left-box top';
       topBox.textContent = (data && data.leftTopText) ? data.leftTopText : '-';
-      topBox.title = 'U23';
-
       const bottomBox = document.createElement('div');
       bottomBox.className = 'side-left-box bottom';
       bottomBox.textContent = (data && data.leftBottomText) ? data.leftBottomText : '-';
-      bottomBox.title = 'Q2';
-
       leftCol.appendChild(topBox);
       leftCol.appendChild(bottomBox);
-
       const rightCol = document.createElement('div');
       rightCol.className = 'side-right-col';
-
       items.forEach(function(it) {
         const box = document.createElement('div');
         box.className = 'side-box';
-
         const left = document.createElement('div');
         left.className = 'side-cell left-cell';
         left.textContent = it.leftText || '-';
-        left.title = 'U' + it.row;
-
         const barWrap = document.createElement('div');
         barWrap.className = 'side-bar-wrap';
-
         const bar = document.createElement('div');
         bar.className = 'side-bar';
         const pct = Math.max(2, Math.min(100, it.barValue));
         bar.style.width = pct + '%';
-        bar.title = 'V' + it.row + ' = ' + it.barValue + '%';
-
         const barLabel = document.createElement('div');
         barLabel.className = 'side-bar-label';
         barLabel.textContent = Math.round(it.barValue) + '%';
-
         barWrap.appendChild(bar);
         barWrap.appendChild(barLabel);
-
         const right = document.createElement('div');
         right.className = 'side-cell';
         right.textContent = it.rightText || '-';
-        right.title = 'T' + it.row;
-
         box.appendChild(left);
         box.appendChild(barWrap);
         box.appendChild(right);
         rightCol.appendChild(box);
       });
-
       body.appendChild(leftCol);
       body.appendChild(rightCol);
       panel.appendChild(body);
@@ -1314,29 +1320,24 @@
         const canvas = document.getElementById('rdCanvas' + (i + 1));
         const cap = document.getElementById('rdCap' + (i + 1));
         const item = items[i] || { value: 0, caption: '' };
-
         renderReadinessDoughnut(canvas, item.value);
         cap.textContent = item.caption || '';
       }
-
       const s1 = (data && data.sideStats) || {};
       document.getElementById('rdStatTL').textContent = s1.topLeft || '-';
       document.getElementById('rdStatTR').textContent = s1.topRight || '-';
       document.getElementById('rdStatBL').textContent = s1.bottomLeft || '-';
       document.getElementById('rdStatBR').textContent = s1.bottomRight || '-';
-
       const s2 = (data && data.sideStats2) || {};
       document.getElementById('rdStat2TL').textContent = s2.topLeft || '-';
       document.getElementById('rdStat2TR').textContent = s2.topRight || '-';
       document.getElementById('rdStat2BL').textContent = s2.bottomLeft || '-';
       document.getElementById('rdStat2BR').textContent = s2.bottomRight || '-';
-
       const s3 = (data && data.sideStats3) || {};
       document.getElementById('rdStat3TL').textContent = s3.topLeft || '-';
       document.getElementById('rdStat3TR').textContent = s3.topRight || '-';
       document.getElementById('rdStat3BL').textContent = s3.bottomLeft || '-';
       document.getElementById('rdStat3BR').textContent = s3.bottomRight || '-';
-
       const s4 = (data && data.sideStats4) || {};
       document.getElementById('rdStat4TL').textContent = s4.topLeft || '-';
       document.getElementById('rdStat4TR').textContent = s4.topRight || '-';
@@ -1347,16 +1348,12 @@
     function renderReadinessDoughnut(canvas, value) {
       const setup = setupCanvas(canvas, null, true);
       const ctx = setup.ctx, cssWidth = setup.cssWidth, cssHeight = setup.cssHeight;
-
-      const cx = cssWidth / 2;
-      const cy = cssHeight / 2;
-      const outerR = Math.min(cssWidth, cssHeight) / 2 - 4;
+      const cx = cssWidth / 2, cy = cssHeight / 2;
+      const outerR = Math.min(cssWidth, cssHeight) / 2 - 3;
       const innerR = outerR * 0.6;
-
       const pct = Math.max(0, Math.min(100, value));
       const startAngle = -Math.PI / 2;
       const endAngle = startAngle + (pct / 100) * Math.PI * 2;
-
       if (pct > 0) {
         ctx.beginPath();
         ctx.arc(cx, cy, outerR, startAngle, endAngle);
@@ -1368,10 +1365,10 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-
       const roundedPct = Math.round(value);
       ctx.fillStyle = DOUGHNUT_LABEL_COLOR;
-      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      const fontSize = Math.max(8, Math.min(12, Math.floor(cssHeight / 4)));
+      ctx.font = 'bold ' + fontSize + 'px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(roundedPct + '%', cx, cy);
@@ -1389,59 +1386,50 @@
       const rect = canvas.getBoundingClientRect();
       const cssWidth = Math.max(1, Math.floor(rect.width));
       const cssHeight = Math.max(1, Math.floor(rect.height));
-
       canvas.width = Math.floor(cssWidth * dpr);
       canvas.height = Math.floor(cssHeight * dpr);
-
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssWidth, cssHeight);
-
       if (!transparent) {
         ctx.fillStyle = bgColor;
         ctx.fillRect(0, 0, cssWidth, cssHeight);
       }
-
       return { ctx: ctx, cssWidth: cssWidth, cssHeight: cssHeight };
     }
 
     function drawChartTitle(ctx, title, padding, color) {
       ctx.save();
       ctx.fillStyle = color;
-      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText(String(title || ''), padding.left, 8);
+      ctx.fillText(String(title || ''), padding.left, 6);
       ctx.restore();
     }
 
     function drawBoxedLabel(ctx, txt, cx, topY, fillColor, borderColor, textColor, fontSize) {
-      const fSize = fontSize || 10;
+      const fSize = fontSize || 9;
       ctx.font = 'bold ' + fSize + 'px Segoe UI, sans-serif';
       const textW = ctx.measureText(txt).width;
-      const boxW = textW + 8;
-      const boxH = fSize + 6;
+      const boxW = textW + 6;
+      const boxH = fSize + 5;
       const bx = cx - boxW / 2;
       const by = topY;
-
       ctx.fillStyle = fillColor;
       ctx.fillRect(bx, by, boxW, boxH);
-
       ctx.strokeStyle = borderColor;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.2;
       ctx.strokeRect(bx, by, boxW, boxH);
-
       ctx.fillStyle = textColor;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(txt, cx, by + boxH / 2);
-
       return { boxW: boxW, boxH: boxH };
     }
 
     function drawLegend(ctx, legends, plotLeft, plotBottomY, plotW) {
       if (!legends) return;
-
       const items = [
         { label: legends.col1, color: COMBO_COLORS.col1, type: 'box' },
         { label: legends.col2, color: COMBO_COLORS.col2, type: 'box' },
@@ -1449,17 +1437,10 @@
         { label: legends.line1, color: COMBO_COLORS.line1, type: 'line-marker' },
         { label: legends.line2, color: COMBO_COLORS.line2, type: 'line' }
       ].filter(function(it) { return it.label; });
-
       if (items.length === 0) return;
-
-      const y = plotBottomY + 44;
-      const iconW = 20;
-      const iconH = 10;
-      const gapIconText = 6;
-      const gapBetween = 18;
-
-      ctx.font = '10px Segoe UI, sans-serif';
-
+      const y = plotBottomY + 38;
+      const iconW = 18, iconH = 9, gapIconText = 5, gapBetween = 14;
+      ctx.font = '9px Segoe UI, sans-serif';
       let totalW = 0;
       const widths = items.map(function(it) {
         const w = ctx.measureText(it.label).width;
@@ -1467,93 +1448,74 @@
         return iconW + gapIconText + w;
       });
       totalW += gapBetween * (items.length - 1);
-
       let x = plotLeft + Math.max(0, (plotW - totalW) / 2);
-
       items.forEach(function(it, idx) {
         if (it.type === 'box') {
           ctx.fillStyle = it.color;
           ctx.fillRect(x, y - iconH / 2, iconW, iconH);
         } else if (it.type === 'line') {
           ctx.strokeStyle = it.color;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, y);
           ctx.lineTo(x + iconW, y);
           ctx.stroke();
         } else if (it.type === 'line-marker') {
           ctx.strokeStyle = it.color;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, y);
           ctx.lineTo(x + iconW, y);
           ctx.stroke();
-
           ctx.beginPath();
-          ctx.arc(x + iconW / 2, y, 3.5, 0, Math.PI * 2);
+          ctx.arc(x + iconW / 2, y, 3, 0, Math.PI * 2);
           ctx.fillStyle = COMBO_COLORS.line1Marker;
           ctx.fill();
           ctx.strokeStyle = it.color;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.5;
           ctx.stroke();
         }
-
         ctx.fillStyle = '#FFFFFF';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.font = '10px Segoe UI, sans-serif';
+        ctx.font = '9px Segoe UI, sans-serif';
         ctx.fillText(it.label, x + iconW + gapIconText, y);
-
         x += widths[idx] + gapBetween;
       });
     }
 
     function renderRect3LineChart(canvas, labels, values, showXAxis) {
       if (!canvas) return;
-
       const hasData = values.some(function(v) { return v !== 0; }) ||
         labels.some(function(l) { return l !== ''; });
-
       if (!hasData) {
         const setup = setupCanvas(canvas, R3_BG, false);
         setup.ctx.fillStyle = R3_AXIS_TEXT;
-        setup.ctx.font = '9px Segoe UI, sans-serif';
+        setup.ctx.font = '8px Segoe UI, sans-serif';
         setup.ctx.textAlign = 'center';
         setup.ctx.textBaseline = 'middle';
         setup.ctx.fillText('Belum ada data', setup.cssWidth / 2, setup.cssHeight / 2);
         return;
       }
-
       const setup = setupCanvas(canvas, R3_BG, false);
       const ctx = setup.ctx, cssWidth = setup.cssWidth, cssHeight = setup.cssHeight;
-
-      const padding = {
-        top: 18,
-        right: 12,
-        bottom: showXAxis ? 30 : 12,
-        left: 12
-      };
+      const padding = { top: 14, right: 10, bottom: showXAxis ? 24 : 10, left: 10 };
       const plotW = cssWidth - padding.left - padding.right;
       const plotH = cssHeight - padding.top - padding.bottom;
       if (plotW <= 10 || plotH <= 10) return;
-
       const dataMax = Math.max.apply(null, values.concat([0]));
       const dataMin = Math.min.apply(null, values.concat([0]));
       const step = 5;
       const yMax = Math.ceil(dataMax / step) * step;
       const yMin = Math.floor(dataMin / step) * step;
       const range = (yMax - yMin) || step;
-
       const yScale = function(v) {
         return padding.top + plotH - ((v - yMin) / range) * plotH;
       };
-
-      const maxTicks = Math.max(2, Math.floor(plotH / 24));
+      const maxTicks = Math.max(2, Math.floor(plotH / 20));
       const rawTickCount = Math.floor((yMax - yMin) / step) + 1;
       const tickStep = rawTickCount > maxTicks
-        ? step * Math.ceil(rawTickCount / maxTicks)
-        : step;
-
+        ? step * Math.ceil(rawTickCount / maxTicks) : step;
       for (let val = yMin; val <= yMax; val += tickStep) {
         const y = yScale(val);
         ctx.strokeStyle = R3_GRID;
@@ -1563,68 +1525,59 @@
         ctx.lineTo(padding.left + plotW, y);
         ctx.stroke();
       }
-
       ctx.strokeStyle = R3_AXIS;
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(padding.left, padding.top);
       ctx.lineTo(padding.left, padding.top + plotH);
-      if (showXAxis) {
-        ctx.lineTo(padding.left + plotW, padding.top + plotH);
-      }
+      if (showXAxis) ctx.lineTo(padding.left + plotW, padding.top + plotH);
       ctx.stroke();
-
       const n = values.length;
       if (n === 0) return;
       const slotW = plotW / n;
-
       const pts = [];
       for (let i = 0; i < n; i++) {
         const cx = padding.left + slotW * i + slotW / 2;
         const cy = yScale(values[i]);
         pts.push({ x: cx, y: cy, v: values[i] });
       }
-
       if (pts.length > 0) {
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
         ctx.strokeStyle = R3_LINE;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         ctx.stroke();
       }
-
       pts.forEach(function(p) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = R3_MARKER_FILL;
         ctx.fill();
         ctx.strokeStyle = R3_MARKER_STROKE;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.3;
         ctx.stroke();
       });
-
       pts.forEach(function(p) {
         if (p.v !== 0) {
           ctx.fillStyle = R3_LABEL;
-          ctx.font = 'bold 8px Segoe UI, sans-serif';
+          ctx.font = 'bold 7px Segoe UI, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(formatNumber(p.v), p.x, p.y - 5);
+          ctx.fillText(formatNumber(p.v), p.x, p.y - 4);
         }
       });
-
       if (showXAxis) {
         ctx.fillStyle = R3_AXIS_TEXT;
-        ctx.font = '8px Segoe UI, sans-serif';
+        ctx.font = '7px Segoe UI, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         for (let i = 0; i < n; i++) {
           if (labels[i]) {
             const cx = padding.left + slotW * i + slotW / 2;
-            ctx.fillText(String(labels[i]), cx, padding.top + plotH + 4);
+            ctx.fillText(String(labels[i]), cx, padding.top + plotH + 3);
           }
         }
       }
@@ -1632,18 +1585,14 @@
 
     function renderBottomRightChart(data) {
       if (!data) return;
-
       const titleEl = document.getElementById('rect3Title');
       if (titleEl) titleEl.textContent = data.judul || 'Line with Marker';
-
       const topLabelEl = document.getElementById('rect3LabelTop');
       const bottomLabelEl = document.getElementById('rect3LabelBottom');
       if (topLabelEl) topLabelEl.textContent = data.topLabel || '-';
       if (bottomLabelEl) bottomLabelEl.textContent = data.bottomLabel || '-';
-
       const topCanvas = document.getElementById('rect3CanvasTop');
       const bottomCanvas = document.getElementById('rect3CanvasBottom');
-
       renderRect3LineChart(topCanvas, data.labels || [], data.topValues || [], false);
       renderRect3LineChart(bottomCanvas, data.labels || [], data.bottomValues || [], true);
     }
@@ -1651,61 +1600,48 @@
     function renderTopRightChart(data) {
       const canvas = document.getElementById('topRightCanvas');
       const emptyEl = document.getElementById('topRightEmpty');
-
       const labels = (data && data.labels) || [];
       const values = (data && data.values) || [];
-
       const hasData = labels.some(function(l) { return l !== ''; }) ||
         values.some(function(v) { return v !== 0; });
-
       if (!hasData) {
         canvas.style.display = 'none';
         emptyEl.style.display = 'block';
         emptyEl.textContent = 'Belum ada data clustered column.';
         return;
       }
-
       canvas.style.display = 'block';
       emptyEl.style.display = 'none';
-
       const setup = setupCanvas(canvas, TR_BG, false);
       const ctx = setup.ctx, cssWidth = setup.cssWidth, cssHeight = setup.cssHeight;
-
-      const padding = { top: 42, right: 14, bottom: 42, left: 40 };
+      const padding = { top: 32, right: 10, bottom: 32, left: 34 };
       const plotW = cssWidth - padding.left - padding.right;
       const plotH = cssHeight - padding.top - padding.bottom;
       if (plotW <= 10 || plotH <= 10) return;
-
       ctx.save();
       ctx.fillStyle = TR_TITLE;
-      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillText(String(data.judul || 'Clustered Column'), padding.left + plotW / 2, 8);
+      ctx.fillText(String(data.judul || 'Clustered Column'), padding.left + plotW / 2, 6);
       ctx.restore();
-
       const dataMax = Math.max.apply(null, values.concat([0]));
       const dataMin = Math.min.apply(null, values.concat([0]));
       const step = 5;
       const yMax = Math.ceil(dataMax / step) * step;
       const yMin = Math.floor(dataMin / step) * step;
       const range = (yMax - yMin) || step;
-
       const yScale = function(v) {
         return padding.top + plotH - ((v - yMin) / range) * plotH;
       };
-
-      const maxTicks = Math.max(2, Math.floor(plotH / 26));
+      const maxTicks = Math.max(2, Math.floor(plotH / 22));
       const rawTickCount = Math.floor((yMax - yMin) / step) + 1;
       const tickStep = rawTickCount > maxTicks
-        ? step * Math.ceil(rawTickCount / maxTicks)
-        : step;
-
-      ctx.font = '9px Segoe UI, sans-serif';
+        ? step * Math.ceil(rawTickCount / maxTicks) : step;
+      ctx.font = '8px Segoe UI, sans-serif';
       ctx.fillStyle = TR_LABEL;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-
       for (let val = yMin; val <= yMax; val += tickStep) {
         const y = yScale(val);
         ctx.strokeStyle = TR_GRID;
@@ -1714,24 +1650,19 @@
         ctx.moveTo(padding.left, y);
         ctx.lineTo(padding.left + plotW, y);
         ctx.stroke();
-        if (val !== 0) {
-          ctx.fillText(String(val), padding.left - 5, y);
-        }
+        if (val !== 0) ctx.fillText(String(val), padding.left - 4, y);
       }
-
       ctx.strokeStyle = TR_AXIS;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(padding.left, padding.top);
       ctx.lineTo(padding.left, padding.top + plotH);
       ctx.lineTo(padding.left + plotW, padding.top + plotH);
       ctx.stroke();
-
       const n = values.length;
       if (n === 0) return;
       const slotW = plotW / n;
-      const barW = Math.min(slotW * 0.65, 30);
-
+      const barW = Math.min(slotW * 0.65, 26);
       for (let i = 0; i < n; i++) {
         const v = values[i];
         const x = padding.left + slotW * i + (slotW - barW) / 2;
@@ -1739,24 +1670,21 @@
         const y1 = yScale(v);
         const barTop = Math.min(y0, y1);
         const barH = Math.abs(y1 - y0);
-
         ctx.fillStyle = TR_BAR;
         ctx.fillRect(x, barTop, barW, barH);
-
         if (v !== 0) {
           ctx.fillStyle = TR_LABEL;
-          ctx.font = 'bold 9px Segoe UI, sans-serif';
+          ctx.font = 'bold 8px Segoe UI, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(formatNumber(v), x + barW / 2, barTop - 3);
+          ctx.fillText(formatNumber(v), x + barW / 2, barTop - 2);
         }
-
         if (labels[i]) {
           ctx.fillStyle = TR_XLABEL;
-          ctx.font = '9px Segoe UI, sans-serif';
+          ctx.font = '8px Segoe UI, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.fillText(String(labels[i]), x + barW / 2, padding.top + plotH + 6);
+          ctx.fillText(String(labels[i]), x + barW / 2, padding.top + plotH + 4);
         }
       }
     }
@@ -1764,52 +1692,40 @@
     function renderChart(data) {
       const canvas = document.getElementById('chartCanvas');
       const emptyEl = document.getElementById('chartEmpty');
-
       if (!data.labels || data.labels.length === 0) {
         canvas.style.display = 'none';
         emptyEl.style.display = 'block';
         emptyEl.textContent = 'Belum ada data grafik.';
         return;
       }
-
       canvas.style.display = 'block';
       emptyEl.style.display = 'none';
-
       const setup = setupCanvas(canvas, BG_CHART1, false);
       const ctx = setup.ctx, cssWidth = setup.cssWidth, cssHeight = setup.cssHeight;
-
-      const padding = { top: 45, right: 95, bottom: 55, left: 55 };
+      const padding = { top: 38, right: 75, bottom: 45, left: 45 };
       const plotW = cssWidth - padding.left - padding.right;
       const plotH = cssHeight - padding.top - padding.bottom;
       if (plotW <= 10 || plotH <= 10) return;
-
       drawChartTitle(ctx, data.judul || 'Grafik Bar', padding, TITLE_COLOR_CHART1);
-
       const values = data.values;
       const labels = data.labels;
-
       const dataMax = Math.max.apply(null, values.concat([0]));
       const dataMin = Math.min.apply(null, values.concat([0]));
       const step = 5;
       const yMax = Math.ceil(dataMax / step) * step;
       const yMin = Math.floor(dataMin / step) * step;
       const range = (yMax - yMin) || step;
-
       const yScale = function(v) {
         return padding.top + plotH - ((v - yMin) / range) * plotH;
       };
-
-      const maxTicks = Math.max(2, Math.floor(plotH / 28));
+      const maxTicks = Math.max(2, Math.floor(plotH / 24));
       const rawTickCount = Math.floor((yMax - yMin) / step) + 1;
       const tickStep = rawTickCount > maxTicks
-        ? step * Math.ceil(rawTickCount / maxTicks)
-        : step;
-
-      ctx.font = '11px Segoe UI, sans-serif';
+        ? step * Math.ceil(rawTickCount / maxTicks) : step;
+      ctx.font = '10px Segoe UI, sans-serif';
       ctx.fillStyle = AXIS_TEXT_COLOR_CHART1;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-
       for (let val = yMin; val <= yMax; val += tickStep) {
         const y = yScale(val);
         ctx.strokeStyle = GRID_COLOR_CHART1;
@@ -1818,22 +1734,17 @@
         ctx.moveTo(padding.left, y);
         ctx.lineTo(padding.left + plotW, y);
         ctx.stroke();
-        if (val !== 0) {
-          ctx.fillText(String(val), padding.left - 6, y);
-        }
+        if (val !== 0) ctx.fillText(String(val), padding.left - 5, y);
       }
-
       ctx.strokeStyle = AXIS_COLOR_CHART1;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(padding.left, padding.top);
       ctx.lineTo(padding.left, padding.top + plotH);
       ctx.lineTo(padding.left + plotW, padding.top + plotH);
       ctx.stroke();
-
       const n = values.length;
       const slotW = plotW / n;
-
       if (currentChartType === 'line') {
         const points = [];
         for (let i = 0; i < n; i++) {
@@ -1841,7 +1752,6 @@
           const cy = yScale(values[i]);
           points.push({ x: cx, y: cy, v: values[i] });
         }
-
         if (points.length > 1) {
           const areaGrad = ctx.createLinearGradient(0, padding.top, 0, padding.top + plotH);
           areaGrad.addColorStop(0, 'rgba(0,0,0,0.15)');
@@ -1854,47 +1764,40 @@
           ctx.fillStyle = areaGrad;
           ctx.fill();
         }
-
         if (points.length > 0) {
           ctx.beginPath();
           ctx.moveTo(points[0].x, points[0].y);
           for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
           ctx.strokeStyle = LINE_CHART1_COLOR;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.stroke();
         }
-
         points.forEach(function(p) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
           ctx.fillStyle = LINE_MARKER_FILL;
           ctx.fill();
           ctx.strokeStyle = LINE_MARKER_STROKE;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.stroke();
         });
-
         points.forEach(function(p) {
-          const txt = formatNumber(p.v);
-          drawBoxedLabel(ctx, txt, p.x, p.y - 24,
-            LABEL_BOX_FILL, LABEL_BOX_BORDER, LABEL_TEXT_CHART1, 10);
+          drawBoxedLabel(ctx, formatNumber(p.v), p.x, p.y - 20,
+            LABEL_BOX_FILL, LABEL_BOX_BORDER, LABEL_TEXT_CHART1, 9);
         });
-
         points.forEach(function(p, i) {
           if (labels[i]) {
             ctx.fillStyle = AXIS_TEXT_COLOR_CHART1;
-            ctx.font = '10px Segoe UI, sans-serif';
+            ctx.font = '9px Segoe UI, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            ctx.fillText(String(labels[i]), p.x, padding.top + plotH + 8);
+            ctx.fillText(String(labels[i]), p.x, padding.top + plotH + 6);
           }
         });
-
       } else {
-        const barW = Math.min(slotW * 0.65, 56);
-
+        const barW = Math.min(slotW * 0.65, 48);
         for (let i = 0; i < n; i++) {
           const v = values[i];
           const x = padding.left + slotW * i + (slotW - barW) / 2;
@@ -1902,20 +1805,16 @@
           const y1 = yScale(v);
           const barTop = Math.min(y0, y1);
           const barH = Math.abs(y1 - y0);
-
           ctx.fillStyle = BAR_CHART1;
           ctx.fillRect(x, barTop, barW, barH);
-
-          const txt = formatNumber(v);
-          drawBoxedLabel(ctx, txt, x + barW / 2, barTop - 20,
-            LABEL_BOX_FILL, LABEL_BOX_BORDER, LABEL_TEXT_CHART1, 10);
-
+          drawBoxedLabel(ctx, formatNumber(v), x + barW / 2, barTop - 18,
+            LABEL_BOX_FILL, LABEL_BOX_BORDER, LABEL_TEXT_CHART1, 9);
           if (labels[i]) {
             ctx.fillStyle = AXIS_TEXT_COLOR_CHART1;
-            ctx.font = '10px Segoe UI, sans-serif';
+            ctx.font = '9px Segoe UI, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            ctx.fillText(String(labels[i]), x + barW / 2, padding.top + plotH + 8);
+            ctx.fillText(String(labels[i]), x + barW / 2, padding.top + plotH + 6);
           }
         }
       }
@@ -1923,26 +1822,19 @@
 
     function renderDoughnut(value) {
       const canvas = document.getElementById('doughnutCanvas');
-
       if (value === null || value === undefined || isNaN(value)) {
         canvas.style.display = 'none';
         return;
       }
-
       canvas.style.display = 'block';
-
       const setup = setupCanvas(canvas, null, true);
       const ctx = setup.ctx, cssWidth = setup.cssWidth, cssHeight = setup.cssHeight;
-
-      const cx = cssWidth / 2;
-      const cy = cssHeight / 2;
+      const cx = cssWidth / 2, cy = cssHeight / 2;
       const outerR = Math.min(cssWidth, cssHeight) / 2 - 2;
       const innerR = outerR * 0.6;
-
       const pct = Math.max(0, Math.min(100, value));
       const startAngle = -Math.PI / 2;
       const endAngle = startAngle + (pct / 100) * Math.PI * 2;
-
       if (pct > 0) {
         ctx.beginPath();
         ctx.arc(cx, cy, outerR, startAngle, endAngle);
@@ -1954,10 +1846,10 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-
       const roundedPct = Math.round(value);
       ctx.fillStyle = DOUGHNUT_LABEL_COLOR;
-      ctx.font = 'bold 9px Segoe UI, sans-serif';
+      const fontSize = Math.max(7, Math.min(9, Math.floor(cssHeight / 5)));
+      ctx.font = 'bold ' + fontSize + 'px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(roundedPct + '%', cx, cy);
@@ -1966,12 +1858,10 @@
     function renderComboChart(data) {
       const canvas = document.getElementById('comboCanvas');
       const emptyEl = document.getElementById('comboEmpty');
-
       const labels = data.labels || [];
       const hasData = labels.some(function(l) { return l !== ''; }) ||
         (data.col1 || []).some(function(v) { return v !== 0; }) ||
         (data.line1 || []).some(function(v) { return v !== 0; });
-
       if (!hasData) {
         canvas.style.display = 'none';
         emptyEl.style.display = 'block';
@@ -1979,73 +1869,56 @@
         renderDoughnut(data.doughnutValue);
         return;
       }
-
       canvas.style.display = 'block';
       emptyEl.style.display = 'none';
-
       const setup = setupCanvas(canvas, BG_CHART2, false);
       const ctx = setup.ctx, cssWidth = setup.cssWidth, cssHeight = setup.cssHeight;
-
-      const padding = { top: 95, right: 95, bottom: 95, left: 55 };
+      const padding = { top: 75, right: 75, bottom: 75, left: 45 };
       const plotW = cssWidth - padding.left - padding.right;
       const plotH = cssHeight - padding.top - padding.bottom;
       if (plotW <= 10 || plotH <= 10) return;
-
       drawChartTitle(ctx, data.judul || 'Combo Chart', padding, LABEL_COLOR_WHITE);
-
       const n = labels.length;
-
       const colValues = []
         .concat(data.col1 || [])
         .concat(data.col2 || [])
         .concat(data.col3 || [])
         .concat([0]);
-
       const colMax = Math.max.apply(null, colValues);
       const colMin = Math.min.apply(null, colValues);
-
       const colStep = 50;
       const colYMax = Math.ceil(colMax / colStep) * colStep;
       const colYMin = Math.floor(colMin / colStep) * colStep;
       const colRange = (colYMax - colYMin) || colStep;
-
       const yScaleCol = function(v) {
         return padding.top + plotH - ((v - colYMin) / colRange) * plotH;
       };
-
       const lineMinPct = 0;
       const lineMaxPct = 100;
-
       const line1IsDecimal = (typeof data.line1IsDecimal === 'boolean')
         ? data.line1IsDecimal
         : (data.line1 || []).every(function(v) { return Math.abs(v) <= 1; });
       const line2IsDecimal = (typeof data.line2IsDecimal === 'boolean')
         ? data.line2IsDecimal
         : (data.line2 || []).every(function(v) { return Math.abs(v) <= 1; });
-
       const line1Pct = (data.line1 || []).map(function(v) {
         return line1IsDecimal ? v * 100 : v;
       });
       const line2Pct = (data.line2 || []).map(function(v) {
         return line2IsDecimal ? v * 100 : v;
       });
-
       const yScaleLine = function(pct) {
         const clamped = Math.max(lineMinPct, Math.min(lineMaxPct, pct));
         return padding.top + plotH - ((clamped - lineMinPct) / (lineMaxPct - lineMinPct)) * plotH;
       };
-
-      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.font = '9px Segoe UI, sans-serif';
       ctx.fillStyle = LABEL_COLOR_WHITE;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-
-      const maxTicks = Math.max(2, Math.floor(plotH / 28));
+      const maxTicks = Math.max(2, Math.floor(plotH / 24));
       const rawTickCount = Math.floor((colYMax - colYMin) / colStep) + 1;
       const tickStep = rawTickCount > maxTicks
-        ? colStep * Math.ceil(rawTickCount / maxTicks)
-        : colStep;
-
+        ? colStep * Math.ceil(rawTickCount / maxTicks) : colStep;
       for (let val = colYMin; val <= colYMax; val += tickStep) {
         const y = yScaleCol(val);
         ctx.strokeStyle = GRID_COLOR_DARK;
@@ -2054,54 +1927,44 @@
         ctx.moveTo(padding.left, y);
         ctx.lineTo(padding.left + plotW, y);
         ctx.stroke();
-        if (val !== 0) {
-          ctx.fillText(String(val), padding.left - 6, y);
-        }
+        if (val !== 0) ctx.fillText(String(val), padding.left - 5, y);
       }
-
       ctx.strokeStyle = AXIS_COLOR_DARK;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(padding.left, padding.top);
       ctx.lineTo(padding.left, padding.top + plotH);
       ctx.lineTo(padding.left + plotW, padding.top + plotH);
       ctx.stroke();
-
       const slotW = plotW / n;
-
       const clusterW = slotW * 0.8;
       const barGap = 2;
       const barW = (clusterW - barGap * 2) / 3;
-
       const drawColumn = function(x, w, v, color) {
         const y0 = yScaleCol(0);
         const y1 = yScaleCol(v);
         const barTop = Math.min(y0, y1);
         const barH = Math.abs(y1 - y0);
-
         ctx.fillStyle = color;
         ctx.fillRect(x, barTop, w, barH);
-
-        if (v !== 0 && barH > 14 && w > 8) {
+        if (v !== 0 && barH > 12 && w > 7) {
           ctx.save();
           ctx.translate(x + w / 2, barTop + barH / 2);
           ctx.rotate(-Math.PI / 2);
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = 'bold 9px Segoe UI, sans-serif';
+          ctx.font = 'bold 8px Segoe UI, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(formatNumber(v), 0, 0);
           ctx.restore();
         }
       };
-
       for (let i = 0; i < n; i++) {
         const clusterX = padding.left + slotW * i + (slotW - clusterW) / 2;
         drawColumn(clusterX, barW, data.col1[i], COMBO_COLORS.col1);
         drawColumn(clusterX + barW + barGap, barW, data.col2[i], COMBO_COLORS.col2);
         drawColumn(clusterX + (barW + barGap) * 2, barW, data.col3[i], COMBO_COLORS.col3);
       }
-
       (function drawLine2() {
         const arr = line2Pct;
         const pts = [];
@@ -2115,13 +1978,12 @@
           ctx.moveTo(pts[0].x, pts[0].y);
           for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
           ctx.strokeStyle = COMBO_COLORS.line2;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.stroke();
         }
       })();
-
       (function drawLine1() {
         const arr = line1Pct;
         const pts = [];
@@ -2130,50 +1992,43 @@
           const cy = yScaleLine(arr[i]);
           pts.push({ x: cx, y: cy, v: arr[i] });
         }
-
         if (pts.length > 0) {
           ctx.beginPath();
           ctx.moveTo(pts[0].x, pts[0].y);
           for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
           ctx.strokeStyle = COMBO_COLORS.line1;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.stroke();
         }
-
         pts.forEach(function(p) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
           ctx.fillStyle = COMBO_COLORS.line1Marker;
           ctx.fill();
           ctx.strokeStyle = COMBO_COLORS.line1;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.stroke();
         });
-
         pts.forEach(function(p) {
           const txt = Math.round(p.v) + '%';
-          drawBoxedLabel(ctx, txt, p.x, p.y - 10 - 14,
+          drawBoxedLabel(ctx, txt, p.x, p.y - 8 - 12,
             'rgba(255,255,255,0)',
             COMBO_COLORS.line1LabelBox,
-            COMBO_COLORS.line1LabelText,
-            9);
+            COMBO_COLORS.line1LabelText, 8);
         });
       })();
-
       ctx.fillStyle = LABEL_COLOR_WHITE;
-      ctx.font = '10px Segoe UI, sans-serif';
+      ctx.font = '9px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-
       for (let i = 0; i < n; i++) {
         if (labels[i]) {
           const cx = padding.left + slotW * i + slotW / 2;
-          ctx.fillText(String(labels[i]), cx, padding.top + plotH + 8);
+          ctx.fillText(String(labels[i]), cx, padding.top + plotH + 6);
         }
       }
-
       drawLegend(ctx, data.legends, padding.left, padding.top + plotH, plotW);
       renderDoughnut(data.doughnutValue);
     }
@@ -2181,30 +2036,25 @@
     function downloadDashboardJpg() {
       const btn = document.getElementById('downloadBtn');
       const layout = document.querySelector('.layout');
-
       if (!layout) { alert('Layout dashboard tidak ditemukan'); return; }
       if (typeof html2canvas === 'undefined') {
         alert('Library html2canvas belum termuat. Periksa koneksi internet Anda lalu coba lagi.');
         return;
       }
-
       btn.disabled = true;
       const originalText = btn.textContent;
       btn.textContent = 'Menyiapkan...';
-
       const hideEls = [
         document.getElementById('downloadBtn'),
         document.querySelector('.logout-btn'),
         document.getElementById('userBadge')
       ];
       hideEls.forEach(function(el) { if (el) el.style.visibility = 'hidden'; });
-
       if (lastChartData) renderChart(lastChartData);
       if (lastComboData) renderComboChart(lastComboData);
       if (lastReadinessData) renderReadiness(lastReadinessData);
       if (lastTopRightData) renderTopRightChart(lastTopRightData);
       if (lastBottomRightData) renderBottomRightChart(lastBottomRightData);
-
       setTimeout(function() {
         html2canvas(layout, {
           backgroundColor: '#595959',
@@ -2218,13 +2068,11 @@
           windowHeight: layout.scrollHeight
         }).then(function(canvas) {
           const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-
           const now = new Date();
           const pad = function(n) { return n < 10 ? '0' + n : String(n); };
           const stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) +
                         '_' + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
           const filename = 'dashboard_' + stamp + '.jpg';
-
           const a = document.createElement('a');
           a.href = dataUrl;
           a.download = filename;
@@ -2232,14 +2080,12 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-
           hideEls.forEach(function(el) { if (el) el.style.visibility = ''; });
           btn.disabled = false;
           btn.textContent = originalText;
         }).catch(function(err) {
           console.error('Gagal membuat gambar:', err);
           alert('Gagal membuat gambar: ' + err.message);
-
           hideEls.forEach(function(el) { if (el) el.style.visibility = ''; });
           btn.disabled = false;
           btn.textContent = originalText;
